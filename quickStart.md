@@ -39,7 +39,7 @@ Docker下载: docker pull mgr9525/gokins:latest
 # docker
 `docker run -d mgr9525/gokins:latest`
 ```
-### Step 4: 安装配置
+### Step 4: 运行配置
 > 访问 http://localhost:8030进入到Gokins安装页面
 
 ![anzhuang](https://github.com/gokins-x/gokins/assets/26450489/1e57a50c-b37e-486b-915f-9436c9735418)
@@ -47,12 +47,11 @@ Docker下载: docker pull mgr9525/gokins:latest
 按页面上的提示填入信息
 
 默认管理员账号密码
-
+```
 username :gokins
-
 pwd: 123456
-
-### Step 5: 新建流水线
+```
+### Step 5: 流水线部署
 进入到流水线页面
 点击新建流水线
 ![xinjian](https://github.com/gokins-x/gokins/assets/26450489/85174dd5-4df4-49df-b530-9ff761111801)
