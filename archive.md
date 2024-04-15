@@ -50,22 +50,24 @@ artifacts:          #  制品
 产生的制品只能在流水线当前构建中使用
 
 Yaml样例
-
+```yml
 artifacts:          #  制品
   - scope: pipeline  #制品类型   
     name: modules       # 制品名称   
     path: ./node_modules        # 文件路径  
-环境变量制品(Variable)
+```
+### 环境变量制品(Variable)
 必须保证环境变量中存在name的变量,产生的变量只能在流水线当前构建中使用
 
 Yaml样例
-
+```yml
 artifacts:          #  制品
   - scope: variable  #制品类型   
     name: PATH       # 环境变量名称
-流水线中使用制品
+```
+### 流水线中使用制品
 Yaml样例
-
+```yml
 useArtifacts:     #  使用制品
   - scope: xxx   # 制品类型
     repository: svianvyd  # 制品库ID
@@ -76,23 +78,24 @@ useArtifacts:     #  使用制品
 
     fromStage: xxx
     fromStep: xxx
+```
 字段说明:
-
-字段	说明	样例
-scope	制品域	archive,pipeline,variable
-displayName	displayName	
-repository	制品库ID	
-name	制品名称	
-alias	制品别名	
-isUrl	是否是URL	详细请参考: 制品Url
-path	路径	详细请参考: 制品Url
-fromStage	选择stage	pipeline,variable中使用
-fromStep	选择step	pipeline,variable中使用
-存档制品(Archive)
+|字段|说明|样例|
+|----|---|---|
+|scope|制品域|archive,pipeline,variable|
+|displayName|displayName|
+|repository|制品库ID|
+|name|制品名称|
+|alias|制品别名|
+|isUrl|是否是URL|详细请参考: 制品Url|
+|path|路径|详细请参考: 制品Url|
+|fromStage|选择stage|pipeline,variable中使用|
+|fromStep|选择step|pipeline,variable中使用|
+### 存档制品(Archive)
 引入存档制品需要保证制品库和流水线存在于同一个组织,并且拥有制品库ID.
 
 Yaml样例
-
+```yml
 useArtifacts:          #  制品
   - scope: archive  #制品类型   
     repository: svianvyd  # 制品库ID
@@ -100,7 +103,8 @@ useArtifacts:          #  制品
     alias: publicdir      # 别名
     isUrl: true             
     path: ./public        # 文件路径  
-特殊字段介绍
+```
+### 特殊字段介绍
 
 repository: 制品库ID
 name: 制品库中的制品名,可以使用name@xxx获取某个版本的制品(默认使用最新)
