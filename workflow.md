@@ -185,7 +185,7 @@ stages:
 构建步骤描述,用于描述构建步骤的用途。
 
 示例一:
-
+```yml
 version: 1.0
 vars:          
   Hello: hello
@@ -200,11 +200,12 @@ stages:
         env:
         commands:           
           - echo frist stage
-stages.stage.stpes.step.env
+```
+### stages.stage.stpes.step.env
 构建步骤的环境变量,可以使用 ${} 获取系统环境变量。
 
 示例: 构建步骤中使用步骤环境变量
-
+```yml
 version: 1.0
 vars:          
 stages:        
@@ -219,11 +220,12 @@ stages:
           step1Ens: fStep
         commands:           
           - echo ${step1Ens}
-stages.stage.stpes.step.commands
+```
+### stages.stage.stpes.step.commands
 必填 commands允许您给构建步骤添加执行脚本。运行脚本都是串行的顺序执行。
 
 示例: 构建步骤添加执行脚本
-
+```yml
 version: 1.0
 vars:          
 stages:        
@@ -241,11 +243,12 @@ stages:
           - echo 3
           - sleep 3s
           - ls -lh
-stages.stage.stpes.step.wait
+```
+### stages.stage.stpes.step.wait
 wait字段将会使构建步骤依赖于其他步骤执行完毕后执行
 
 示例: 依赖其它构建阶段
-
+```yml
 version: 1.0
 vars:          
 stages:        
@@ -278,13 +281,14 @@ stages:
           - Step2
         commands:           
           - echo wait Step2
-stages.stage.stpes.step.artifacts
+```
+### stages.stage.stpes.step.artifacts
 工作流中产生的制品,您可以通过artifacts上传到制品库
 
 更多的制品库信息,请参见制品库
 
 示例: 生产制品
-
+```yml
 version: 1.0
 vars:          
 stages:        
@@ -303,13 +307,14 @@ stages:
             repository: svianvyd  
             name: npxpublic       
             path: ./public       
-stages.stage.stpes.step.useArtifacts
+```
+### stages.stage.stpes.step.useArtifacts
 构建步骤中允许您通过useArtifacts在步骤中使用制品库的制品
 
 更多的制品信息,请参见制品
 
 示例: 生产制品
-
+```yml
 version: 1.0
 vars:          
 stages:        
@@ -334,3 +339,4 @@ stages:
             path: public   
         commands:
           - unzip -o -O UTF-8 public.zip
+```
