@@ -104,14 +104,15 @@ useArtifacts:          #  制品
     isUrl: true             
     path: ./public        # 文件路径  
 ```
-### 特殊字段介绍
+**特殊字段介绍**
 
-repository: 制品库ID
-name: 制品库中的制品名,可以使用name@xxx获取某个版本的制品(默认使用最新)
-name: npxpublic@v1.0.0 #version
-name: npxpublic@60f1a18159d63b0001000043 #sha&id
-alias: 制品别名,在URL环境变量中使用(默认与name字段一致)
-isUrl: 是否是URL(当path为空时自动为true)
+* repository: 制品库ID
+* name: 制品库中的制品名,可以使用name@xxx获取某个版本的制品(默认使用最新)
+`name: npxpublic@v1.0.0 #version`
+`name: npxpublic@60f1a18159d63b0001000043 #sha&id`
+* alias: 制品别名,在URL环境变量中使用(默认与name字段一致)
+* isUrl: 是否是URL(当path为空时自动为true)
+```
 # 以下说的 "path" 为yaml中的path字段
 
 false:
@@ -121,39 +122,43 @@ true:
   # 把下载制品url加入到环境变量:ARTIFACT_DOWNURL_${{alias}}.(eg: $ARTIFACT_DOWNURL_publicdir)
   # 此时path用于指定下载链接指向的制品中文件路径(eg: public/xxx.js,main.jar)
   # 当path为目录时下载会把目录压缩为zip
-path: 根据isUrl有不同的定义,请参考上文
-流水线制品(Pipeline)
+```
+> path: 根据isUrl有不同的定义,请参考上文
+### 流水线制品(Pipeline)
 引入当前构建中某个stage的某个step中产生的pipeline制品.
 
 Yaml样例
-
+```yml
 useArtifacts:          #  制品
   - scope: pipeline  #制品类型   
     fromStage: stage1
     fromStep: step1
     name: modules       # 制品名称 
     path: ./node_modules        # 文件路径  
-特殊字段介绍
+```
+**特殊字段介绍**
 
-fromStage: 选择某个stage,默认为当前stage,一般为前面已经执行的stage
-fromStep: 选择fromStage下的某个step,一般搭配wait使用,保证制品已经存在
-name: fromStep中产生的pipeline制品name
-path: 引入制品到工作目录的 path 路径
-环境变量制品(Variable)
+* fromStage: 选择某个stage,默认为当前stage,一般为前面已经执行的stage
+* fromStep: 选择fromStage下的某个step,一般搭配wait使用,保证制品已经存在
+* name: fromStep中产生的pipeline制品name
+* path: 引入制品到工作目录的 path 路径
+### 环境变量制品(Variable)
 引入当前构建中某个stage的某个step中产生的variable环境变量.
 
 Yaml样例
-
+```yml
 useArtifacts:          #  制品
   - scope: variable  #制品类型   
     fromStage: stage1
     fromStep: step1
     name: modules       # 制品名称 
-特殊字段介绍
+```
+**特殊字段介绍**
 
-fromStage: 选择某个stage,默认为当前stage,一般为前面已经执行的stage
-fromStep: 选择fromStage下的某个step,一般搭配wait使用,保证制品已经存在
-name: fromStep中产生的variable变量name
+* fromStage: 选择某个stage,默认为当前stage,一般为前面已经执行的stage
+* fromStep: 选择fromStage下的某个step,一般搭配wait使用,保证制品已经存在
+* name: fromStep中产生的variable变量name
+```
 eg:
 fromStep中:
     export HELLO="hello world"
@@ -161,7 +166,9 @@ fromStep中:
 当前Step中:
     # useArtifacts.variable["HELLO"] 引用变量制品
     echo $HELLO
-案例
+```
+
+### 案例
 Gokins Demo
 http://gokins.cn:8030
 
