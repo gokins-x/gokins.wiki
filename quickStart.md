@@ -3,17 +3,18 @@ Gokins一款由Go语言和Vue编写的款轻量级、能够持续集成和持续
 持续集成和持续交付 作为一个可扩展的自动化服务器，Gokins 可以用作简单的 CI 服务器，或者变成任何项目的持续交付中心
 简易安装 Gokins 是一个基于 Go 的独立程序，可以立即运行，包含 Windows、Mac OS X 和其他类 Unix 操作系统。
 安全 绝不收集任何用户、服务器信息，是一个独立安全的服务
-Gokins 官网
+**Gokins 官网**
 地址 : http://gokins.cn
 
 可在官网上获取最新的Gokins动态
 
-Gokins Demo
+**Gokins Demo**
 http://demo.gokins.cn
-
+```
 用户名: guest
 密码: 123456
-Quick Start
+```
+**Quick Start**
 It is super easy to get started with your first project.
 
 ### Step 1: 环境准备
