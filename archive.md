@@ -34,17 +34,19 @@ artifacts:          #  生成制品
 |repository|制品库ID|
 |name|制品名称|
 |path|文件路径(相对于工作目录)|./dir test.jar ...|
-|存档制品(Archive)|
+
+### 存档制品(Archive)
 使用存档制品需要保证制品库和流水线存在于同一个组织,并且拥有制品库ID.
 
 Yaml样例
-
+```yml
 artifacts:          #  制品
   - scope: archive  #制品类型   
     repository: svianvyd  # 制品库ID
     name: npxpublic       # 制品名称   
     path: ./public        # 文件路径  
-流水线制品(Pipeline)
+```
+### 流水线制品(Pipeline)
 产生的制品只能在流水线当前构建中使用
 
 Yaml样例
