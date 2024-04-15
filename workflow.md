@@ -12,7 +12,7 @@ version
 
 此变量优先级低于vars,所以可在vars里面使用 ${{xxx}} 引用
 
-**vars**
+### vars
 工作流变量,可以在工作流中使用,语法为 ${{xxx}}
 
 示例: 添加变量到工作流
@@ -39,10 +39,10 @@ stages:
         commands:           
           - echo ${{Hello}} 
 ```
-**stages**
+### stages
 必填 构建阶段,工作流运行一个或者多个阶段。 阶段是顺序运行作业。
 
-**stages.stage**
+### stages.stage
 必填 构建阶段,工作流运行一个或者多个阶段。
 
 示例: 多个阶段
@@ -74,7 +74,7 @@ stages:
           - echo  ${{Hello}} 
           - echo n stage
 ```
-**stages.stage.name**
+### stages.stage.name
 必填 构建阶段名称,是工作流中的唯一ID,在一个工作流中不能有name相同的stage。
 
 示例一:
@@ -94,11 +94,11 @@ stages:
         commands:           
           - echo frist stage
 ```
-**stages.stage.displayName**
+### stages.stage.displayName
 构建阶段描述,用于描述构建阶段的用途。
 
 示例一:
-
+```yml
 version: 1.0
 vars:          
   Hello: hello
@@ -113,11 +113,12 @@ stages:
         env:
         commands:           
           - echo frist stage
-stages.stage.stpes
+```
+### stages.stage.stpes
 必填 构建阶段中的构建步骤,一个构建阶段包含一个或者多个构建步骤。
 
 示例: 多个构建步骤
-
+```yml
 version: 1.0
 vars:          
   Hello: hello
@@ -144,14 +145,15 @@ stages:
         commands:           
           - echo  ${{Hello}} 
           - echo n stage
-stages.stage.stpes.step
+```
+### stages.stage.stpes.step
 必填 构建阶段中的构建步骤,一个构建阶段包含一个或者多个构建步骤。 构建步骤默认是并行执行的,如果您需要串行执行,您可以使用 stages.stage.stpes.step.wait 关键词在其它步骤上进行依赖。
 
-stages.stage.stpes.step.name
+### stages.stage.stpes.step.name
 必填 构建步骤名称,是stages.stage.stpes中的唯一ID,在一个stages.stage.stpes中不能有name相同的stpe。
 
 示例: 多个构建步骤
-
+```yml
 version: 1.0
 vars:          
   Hello: hello
@@ -178,7 +180,8 @@ stages:
         commands:           
           - echo  ${{Hello}} 
           - echo n stage
-stages.stage.stpes.step.displayName
+```
+### stages.stage.stpes.step.displayName
 构建步骤描述,用于描述构建步骤的用途。
 
 示例一:
