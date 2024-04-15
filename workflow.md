@@ -23,7 +23,7 @@ vars:
  
 ```
 示例: 在工作流中使用变量
-
+```yml
 version: 1.0
 vars:          
   Hello: hello
@@ -38,14 +38,15 @@ stages:
         env:
         commands:           
           - echo ${{Hello}} 
-stages
+```
+**stages**
 必填 构建阶段,工作流运行一个或者多个阶段。 阶段是顺序运行作业。
 
-stages.stage
+**stages.stage**
 必填 构建阶段,工作流运行一个或者多个阶段。
 
 示例: 多个阶段
-
+```yml
 version: 1.0
 vars:          
   Hello: hello
@@ -72,11 +73,12 @@ stages:
         commands:           
           - echo  ${{Hello}} 
           - echo n stage
-stages.stage.name
+```
+**stages.stage.name**
 必填 构建阶段名称,是工作流中的唯一ID,在一个工作流中不能有name相同的stage。
 
 示例一:
-
+```yml
 version: 1.0
 vars:          
   Hello: hello
@@ -91,7 +93,8 @@ stages:
         env:
         commands:           
           - echo frist stage
-stages.stage.displayName
+```
+**stages.stage.displayName**
 构建阶段描述,用于描述构建阶段的用途。
 
 示例一:
